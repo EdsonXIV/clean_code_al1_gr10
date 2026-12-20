@@ -6,6 +6,7 @@ import { ListCards } from "../../application/ListCards";
 import { ListMetrics } from "../../application/ListMetrics";
 import { ReviewCard } from "../../application/ReviewCard";
 import { StartReviewSession } from "../../application/StartReviewSession";
+import { cardRoutes } from "./cardRoutes";
 import { errorHandler } from "./errorHandler";
 import { metricRoutes } from "./metricRoutes";
 import { reviewSessionRoutes } from "./reviewSessionRoutes";
@@ -24,6 +25,7 @@ export function createApp(useCases: UseCases): Express {
   app.use(cors());
   app.use(express.json());
   app.use(metricRoutes(useCases.listMetrics));
+  app.use(cardRoutes(useCases));
   app.use(reviewSessionRoutes(useCases.startReviewSession));
   app.use(errorHandler);
   return app;
