@@ -8,6 +8,7 @@ import { ReviewCard } from "../../application/ReviewCard";
 import { StartReviewSession } from "../../application/StartReviewSession";
 import { errorHandler } from "./errorHandler";
 import { metricRoutes } from "./metricRoutes";
+import { reviewSessionRoutes } from "./reviewSessionRoutes";
 
 export interface UseCases {
   readonly listMetrics: ListMetrics;
@@ -23,6 +24,7 @@ export function createApp(useCases: UseCases): Express {
   app.use(cors());
   app.use(express.json());
   app.use(metricRoutes(useCases.listMetrics));
+  app.use(reviewSessionRoutes(useCases.startReviewSession));
   app.use(errorHandler);
   return app;
 }
